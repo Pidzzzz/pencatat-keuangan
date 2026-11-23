@@ -1,0 +1,1 @@
+if('serviceWorker' in navigator) {window.addEventListener('load', () => {navigator.serviceWorker.register('/pencatat-keuangan/sw.js', { scope: '/pencatat-keuangan/' })})}
