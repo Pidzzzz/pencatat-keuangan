@@ -1,5 +1,7 @@
 # DESIGN — Pencatat Keuangan
 
+> **Status:** bagian token dan tipografi di bawah adalah tema terang lama. Tema aktif sekarang adalah dark obsidian + lime/mint/violet; sumber kebenaran token ada di `src/index.css`.
+
 Sumber: prototipe `prototipe.html` (3 layar) + PRD v0.4. Dokumen ini mengunci bahasa visualnya; layar yang belum ada di prototipe (Pengaturan & Master Data) mengikuti bahasa komponen yang sama.
 
 ## 1. Prinsip Visual

@@ -12,7 +12,7 @@
     "cek:live": "node scripts/cek-live.mjs"
   },
   "dependencies": {
-    "@fontsource/inter": "^5.3.0",
+    "@fontsource/plus-jakarta-sans": "^5.3.1",
     "dexie": "^4.4.7",
     "dexie-react-hooks": "^4.4.0",
     "react": "^19.3.1",

@@ -22,7 +22,7 @@ npm run preview    # cek hasil build
 npm run cek:live   # cek aset situs live (index, manifest, service worker, semua aset)
 ```
 
-Stack: React + TypeScript + Vite, Dexie (IndexedDB), CSS variable sesuai DESIGN.md, `vite-plugin-pwa` untuk service worker, Inter di-self-host lewat `@fontsource/inter`. Ekspor .xlsx memakai SheetJS (`xlsx`) yang dimuat malas hanya saat dibutuhkan.
+Stack: React + TypeScript + Vite, Dexie (IndexedDB), CSS variable sesuai DESIGN.md, `vite-plugin-pwa` untuk service worker, Plus Jakarta Sans di-self-host lewat `@fontsource/plus-jakarta-sans`. Ekspor .xlsx memakai SheetJS (`xlsx`) yang dimuat malas hanya saat dibutuhkan.
 
 ## Struktur
 

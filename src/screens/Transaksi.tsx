@@ -5,7 +5,7 @@ import { keJalur } from '../lib/router'
 import { useData } from '../hooks/useData'
 import { BarisChip, Chip } from '../components/Chip'
 import { ItemTransaksi } from '../components/ItemTransaksi'
-import { NavBawah, TombolTambah } from '../components/NavBawah'
+import { NavBawah } from '../components/NavBawah'
 import { LayarMemuat } from '../components/Layar'
 
 type FilterReimburse = 'semua' | 'sudah' | 'belum'
@@ -48,6 +48,7 @@ export function Transaksi() {
     <>
       <main className="layar">
         <header className="kepala">
+          <p className="eyebrow">Riwayat</p>
           <h1>Transaksi</h1>
         </header>
 
@@ -125,8 +126,7 @@ export function Transaksi() {
           )}
         </div>
       </main>
-      <TombolTambah />
-      <NavBawah aktif="transaksi" />
+      <NavBawah aktif="transaksi" tambah />
     </>
   )
 }
