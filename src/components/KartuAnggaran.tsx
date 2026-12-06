@@ -1,19 +1,20 @@
 import { formatRingkas } from '../lib/uang'
 import type { RingkasanSaldo } from '../lib/saldo'
 import type { Pengeluaran } from '../types'
+import { Ikon, type NamaIkon } from './Ikon'
 
-const EMOJI: Record<string, string> = {
-  ATK: '📎',
-  BENSIN: '⛽',
-  'UPAH HELPER': '👷',
-  KONSUMSI: '🍜',
-  'SEWA MOTOR': '🏍️',
-  TRANSPORTASI: '🚌',
-  'SEWA KOSAN': '🏠',
-  'KIRIM PERANGKAT': '📦',
-  PENGINAPAN: '🛏️',
-  'LAIN-LAIN': '🧾',
-  'SERVICE MOTOR': '🔧'
+const IKON: Record<string, NamaIkon> = {
+  ATK: 'belanja',
+  BENSIN: 'bensin',
+  'UPAH HELPER': 'kuitansi',
+  KONSUMSI: 'makan',
+  'SEWA MOTOR': 'kendaraan',
+  TRANSPORTASI: 'kendaraan',
+  'SEWA KOSAN': 'beranda',
+  'KIRIM PERANGKAT': 'belanja',
+  PENGINAPAN: 'beranda',
+  'LAIN-LAIN': 'kuitansi',
+  'SERVICE MOTOR': 'kendaraan'
 }
 
 const WARNA = ['#7CEAD8', '#896DF8', '#FF8A65']
@@ -46,7 +47,7 @@ export function KartuAnggaran({
         <div className="anggaran-chip">
           {kategori.map((nama, i) => (
             <span key={nama} title={nama} style={{ background: WARNA[i % WARNA.length] }}>
-              {EMOJI[nama] ?? '🧾'}
+              <Ikon nama={IKON[nama] ?? 'kuitansi'} ukuran={14} />
             </span>
           ))}
         </div>
