@@ -15,3 +15,12 @@ export function angkaDariInput(teks: string): number {
 export function angkaPolos(nilai: number): string {
   return String(Math.round(nilai))
 }
+
+/** Angka ringkas untuk kartu: `2.450.000` -> `2,45jt`, `625.000` -> `625rb`. */
+export function formatRingkas(nilai: number): string {
+  if (Math.abs(nilai) >= 1_000_000) {
+    return `${(nilai / 1_000_000).toFixed(2).replace('.', ',')}jt`
+  }
+  if (Math.abs(nilai) >= 1_000) return `${Math.round(nilai / 1_000)}rb`
+  return String(Math.round(nilai))
+}

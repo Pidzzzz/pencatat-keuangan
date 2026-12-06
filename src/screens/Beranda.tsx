@@ -5,6 +5,7 @@ import { gabungTransaksi } from '../lib/transaksi'
 import { keJalur } from '../lib/router'
 import { useData } from '../hooks/useData'
 import { Ikon } from '../components/Ikon'
+import { KartuAnggaran } from '../components/KartuAnggaran'
 import { KartuSaldo } from '../components/KartuSaldo'
 import { CatatanStatus } from '../components/Status'
 import { ItemTransaksi } from '../components/ItemTransaksi'
@@ -80,6 +81,12 @@ export function Beranda() {
             <span>Catat</span>
           </a>
         </div>
+
+        <KartuAnggaran
+          ringkasan={ringkasan}
+          pengeluaran={pengeluaran}
+          jumlahTransaksi={pengeluaran.length + danaMasuk.length}
+        />
 
         <KartuSaldo ringkasan={ringkasan} pengeluaran={pengeluaran} />
 

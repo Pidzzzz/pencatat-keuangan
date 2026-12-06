@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { angkaDariInput, angkaPolos, formatRupiah } from './uang'
+import { angkaDariInput, angkaPolos, formatRingkas, formatRupiah } from './uang'
 import { labelBulan, tanggalTempel, selisihHari, isoDariDate } from './tanggal'
 
 describe('formatRupiah', () => {
@@ -24,6 +24,15 @@ describe('angkaDariInput', () => {
 describe('angkaPolos', () => {
   it('tidak memakai pemisah ribuan', () => {
     expect(angkaPolos(7_000_000)).toBe('7000000')
+  })
+})
+
+describe('formatRingkas', () => {
+  it('memakai juta dua desimal dan ribuan bulat', () => {
+    expect(formatRingkas(2_450_000)).toBe('2,45jt')
+    expect(formatRingkas(3_500_000)).toBe('3,50jt')
+    expect(formatRingkas(625_000)).toBe('625rb')
+    expect(formatRingkas(500)).toBe('500')
   })
 })
 

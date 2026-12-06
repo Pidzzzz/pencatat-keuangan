@@ -362,6 +362,156 @@ a {
   color: var(--text-on-lime);
 }
 
+/* Kartu anggaran (scalloped lime) */
+.kartu-anggaran {
+  position: relative;
+  margin-top: 16px;
+  padding: 20px;
+  border-radius: 30px;
+  background: var(--accent-lime);
+  color: var(--text-on-lime);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+}
+
+.kartu-anggaran::before,
+.kartu-anggaran::after {
+  content: '';
+  position: absolute;
+  right: 42px;
+  width: 48px;
+  height: 16px;
+  background: var(--bg-obsidian);
+}
+
+.kartu-anggaran::before {
+  top: -6px;
+  border-bottom-left-radius: 20px;
+  border-bottom-right-radius: 20px;
+}
+
+.kartu-anggaran::after {
+  bottom: -6px;
+  border-top-left-radius: 20px;
+  border-top-right-radius: 20px;
+}
+
+.anggaran-atas {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.anggaran-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.anggaran-tanda {
+  width: 4px;
+  height: 14px;
+  border-radius: 2px;
+  background: var(--accent-violet);
+}
+
+.anggaran-chip {
+  display: flex;
+}
+
+.anggaran-chip span {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin-left: -8px;
+  border: 2px solid var(--bg-obsidian);
+  border-radius: 50%;
+  font-size: 12px;
+  line-height: 1;
+}
+
+.anggaran-chip span:first-child {
+  margin-left: 0;
+}
+
+.anggaran-tengah {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 10px 0 12px;
+}
+
+.anggaran-rasio {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.anggaran-rasio b {
+  font-size: 34px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.anggaran-rasio span {
+  font-size: 20px;
+  font-weight: 700;
+  opacity: 0.55;
+}
+
+.anggaran-hitung {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.anggaran-hitung b {
+  font-size: 18px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.anggaran-hitung span {
+  font-size: 12px;
+  font-weight: 700;
+  opacity: 0.75;
+}
+
+.anggaran-track {
+  height: 28px;
+  padding: 4px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--bg-obsidian);
+}
+
+.anggaran-isi {
+  height: 100%;
+  border-radius: 999px;
+  background: repeating-linear-gradient(
+    45deg,
+    #6a48f5,
+    #6a48f5 5px,
+    #977efb 5px,
+    #977efb 10px
+  );
+  background-size: 28px 28px;
+  animation: geserStrip 1.6s linear infinite;
+  transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes geserStrip {
+  to {
+    background-position: 28px 0;
+  }
+}
+
 /* Tombol */
 .btn {
   width: 100%;
