@@ -3,6 +3,7 @@ import { labelBulan } from '../lib/tanggal'
 import { bulanTersedia, gabungTransaksi } from '../lib/transaksi'
 import { keJalur } from '../lib/router'
 import { useData } from '../hooks/useData'
+import { Ikon } from '../components/Ikon'
 import { BarisChip, Chip } from '../components/Chip'
 import { ItemTransaksi } from '../components/ItemTransaksi'
 import { NavBawah } from '../components/NavBawah'
@@ -48,8 +49,13 @@ export function Transaksi() {
     <>
       <main className="layar">
         <header className="kepala">
-          <p className="eyebrow">Riwayat</p>
-          <h1>Transaksi</h1>
+          <div className="kepala-baris">
+            <h1>Transaksi</h1>
+            <a className="pill-catat" href="#/catat/pengeluaran">
+              <Ikon nama="plus" ukuran={14} />
+              <span>Catat</span>
+            </a>
+          </div>
         </header>
 
         <BarisChip label="Filter Company" gulir>
@@ -126,7 +132,7 @@ export function Transaksi() {
           )}
         </div>
       </main>
-      <NavBawah aktif="transaksi" tambah />
+      <NavBawah aktif="transaksi" />
     </>
   )
 }

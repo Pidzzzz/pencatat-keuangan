@@ -1,6 +1,6 @@
 import { formatRupiah } from '../lib/uang'
 import { pesanStatus } from '../lib/saldo'
-import { selisihHari, labelBulanSekarang } from '../lib/tanggal'
+import { hariIni, selisihHari, tanggalTempel } from '../lib/tanggal'
 import { gabungTransaksi } from '../lib/transaksi'
 import { keJalur } from '../lib/router'
 import { useData } from '../hooks/useData'
@@ -32,35 +32,56 @@ export function Beranda() {
           <div className="kepala-baris">
             <div className="sapaan">
               <span className="avatar" aria-hidden="true">
-                PK
+                <span className="avatar-dalam">PK</span>
               </span>
               <span>
                 <span className="sapaan-kecil">Halo,</span>
-                <span className="sapaan-nama">Pencatat!</span>
+                <span className="sapaan-nama">Pidzzzz!</span>
               </span>
             </div>
             <div className="kepala-aksi">
               <a className="tombol-ikon" href="#/pengaturan" aria-label="Pengaturan">
-                <Ikon nama="setelan" ukuran={18} />
+                <Ikon nama="setelan" ukuran={16} />
               </a>
-              <a className="tombol-ikon" href="#/transaksi" aria-label="Lihat semua transaksi">
-                <Ikon nama="daftar" ukuran={18} />
+              <a className="tombol-ikon" href="#/transaksi" aria-label="Riwayat transaksi">
+                <Ikon nama="daftar" ukuran={16} />
               </a>
               <a className="tombol-ikon" href="#/salin" aria-label="Salin dan ekspor data">
-                <Ikon nama="unduh" ukuran={18} />
+                <Ikon nama="unduh" ukuran={16} />
                 <span className="titik" aria-hidden="true" />
               </a>
             </div>
           </div>
-          <p className="eyebrow">{labelBulanSekarang()}</p>
-          <h1>Catatan Keuangan</h1>
-          <p className="sub">
-            {ringkasan.status === 'neg' ? 'Saldo minus ' : 'Sisa saldo '}
-            <b>{formatRupiah(ringkasan.saldo)}</b> saat ini.
+          <h1>
+            Catatan
+            <br />
+            Keuangan
+          </h1>
+          <p className="sub sub-saldo">
+            <Ikon nama="dompet" ukuran={14} />
+            <span>
+              Sisa saldo <b>{formatRupiah(ringkasan.saldo)}</b> saat ini
+            </span>
           </p>
         </header>
 
-        <KartuSaldo ringkasan={ringkasan} />
+        <div className="aksi-cepat">
+          <a className="tombol-ikon" href="#/transaksi" aria-label="Filter transaksi">
+            <Ikon nama="sliders" ukuran={16} />
+          </a>
+          <span className="pill-periode">
+            <span className="pill-periode-ikon" aria-hidden="true">
+              <Ikon nama="kalender" ukuran={16} />
+            </span>
+            {tanggalTempel(hariIni(), 'dmy')}
+          </span>
+          <a className="pill-catat" href="#/catat/pengeluaran">
+            <Ikon nama="plus" ukuran={14} />
+            <span>Catat</span>
+          </a>
+        </div>
+
+        <KartuSaldo ringkasan={ringkasan} pengeluaran={pengeluaran} />
 
         <CatatanStatus status={ringkasan.status}>
           {pesanStatus(
@@ -97,7 +118,7 @@ export function Beranda() {
           )}
         </section>
       </main>
-      <NavBawah aktif="beranda" tambah />
+      <NavBawah aktif="beranda" />
     </>
   )
 }

@@ -199,6 +199,7 @@ function Editor({
         <Segmen<JenisTransaksi>
           label="Jenis transaksi"
           nilai={jenis}
+          aksen={jenis === 'dana-masuk' ? 'mint' : 'lime'}
           nonaktif={edit}
           opsi={[
             { nilai: 'pengeluaran', label: 'Pengeluaran' },

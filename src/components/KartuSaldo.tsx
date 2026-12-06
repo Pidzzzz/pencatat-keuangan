@@ -1,62 +1,131 @@
+import type { ReactNode } from 'react'
 import { formatRupiah } from '../lib/uang'
 import { LABEL_STATUS, type RingkasanSaldo } from '../lib/saldo'
-import { Ikon } from './Ikon'
-import { LencanaStatus } from './Status'
+import type { Pengeluaran } from '../types'
+import { Ikon, type NamaIkon } from './Ikon'
 
-export function KartuSaldo({ ringkasan }: { ringkasan: RingkasanSaldo }) {
+export function KartuSaldo({
+  ringkasan,
+  pengeluaran
+}: {
+  ringkasan: RingkasanSaldo
+  pengeluaran: Pengeluaran[]
+}) {
   const porsiMasuk =
     ringkasan.totalDana > 0
       ? Math.round((ringkasan.totalDanaMasuk / ringkasan.totalDana) * 100)
       : 0
 
+  const belumReimburse = pengeluaran.filter((x) => !x.statusReimburse)
+  const nominalBelum = belumReimburse.reduce((total, x) => total + x.jumlah, 0)
+  const persenBelum =
+    ringkasan.totalPengeluaran > 0
+      ? Math.round((nominalBelum / ringkasan.totalPengeluaran) * 100)
+      : 0
+
   return (
     <section className="kartu-saldo" aria-label="Ringkasan saldo">
-      <div className="bento-hero">
-        <div className="bento-kepala">
-          <span className="bento-ikon" aria-hidden="true">
-            <Ikon nama="keluar" ukuran={16} />
-          </span>
-          <span className="bento-label">Dana terpakai</span>
-          <LencanaStatus status={ringkasan.status} />
-        </div>
-        <div className="bento-angka">{formatRupiah(ringkasan.totalPengeluaran)}</div>
-        <div
-          className="bento-rel"
-          role="progressbar"
-          aria-valuemin={0}
-          aria-valuemax={100}
-          aria-valuenow={ringkasan.persenTerpakai}
-          aria-label="Persentase dana terpakai"
-        >
-          <div className="bento-isi" style={{ width: `${ringkasan.persenTerpakai}%` }} />
-        </div>
-        <div className="bento-ket">
-          {ringkasan.persenTerpakai}% dari {formatRupiah(ringkasan.totalDana)} dana
-        </div>
-      </div>
-
-      <div className="bento-dua">
-        <div className="bento-mini">
-          <span className="badge-ikon" aria-hidden="true">
-            <Ikon nama="masuk" ukuran={16} />
-          </span>
-          <span className="bento-label">Dana masuk</span>
-          <span className="bento-nilai">{formatRupiah(ringkasan.totalDanaMasuk)}</span>
-          <div className="mini-rel" aria-hidden="true">
-            <div className="mini-isi" style={{ width: `${porsiMasuk}%` }} />
-          </div>
-          <span className="mini-ket">{porsiMasuk}% dari total dana</span>
-        </div>
-
-        <div className="bento-mini">
-          <span className="badge-ikon" aria-hidden="true">
-            <Ikon nama="dompet" ukuran={16} />
-          </span>
-          <span className="bento-label">Sisa saldo</span>
-          <span className="bento-nilai">{formatRupiah(ringkasan.saldo)}</span>
-          <span className="mini-ket">Status: {LABEL_STATUS[ringkasan.status]}</span>
-        </div>
-      </div>
+      <Bento
+        ragam="lime"
+        ikon="keluar"
+        tag="Total"
+        tagKelas="gelap"
+        judul={
+          <>
+            Dana
+            <br />
+            Terpakai
+          </>
+        }
+        sub={formatRupiah(ringkasan.totalPengeluaran)}
+        persen={ringkasan.persenTerpakai}
+      />
+      <Bento
+        ikon="masuk"
+        tag="Masuk"
+        tagKelas="mint"
+        judul={
+          <>
+            Dana
+            <br />
+            Masuk
+          </>
+        }
+        sub={formatRupiah(ringkasan.totalDanaMasuk)}
+        persen={porsiMasuk}
+      />
+      <Bento
+        ikon="dompet"
+        tag={LABEL_STATUS[ringkasan.status]}
+        judul={
+          <>
+            Sisa
+            <br />
+            Saldo
+          </>
+        }
+        sub={formatRupiah(ringkasan.saldo)}
+        persen={100 - ringkasan.persenTerpakai}
+      />
+      <Bento
+        ikon="daftar"
+        tag={`${belumReimburse.length} catatan`}
+        judul={
+          <>
+            Status
+            <br />
+            Reimburse
+          </>
+        }
+        sub={formatRupiah(nominalBelum)}
+        persen={persenBelum}
+      />
     </section>
+  )
+}
+
+function Bento({
+  ragam,
+  ikon,
+  tag,
+  tagKelas,
+  judul,
+  sub,
+  persen
+}: {
+  ragam?: 'lime'
+  ikon: NamaIkon
+  tag: string
+  tagKelas?: 'gelap' | 'mint'
+  judul: ReactNode
+  sub: string
+  persen: number
+}) {
+  return (
+    <div className={ragam === 'lime' ? 'bento-card bento-lime' : 'bento-card'}>
+      <div className="bento-atas">
+        <span className={ragam === 'lime' ? 'bento-badge gelap' : 'bento-badge'} aria-hidden="true">
+          <Ikon nama={ikon} ukuran={16} />
+        </span>
+        <span className={tagKelas ? `bento-tag ${tagKelas}` : 'bento-tag'}>{tag}</span>
+      </div>
+      <div>
+        <h3 className="bento-judul">{judul}</h3>
+        <p className="bento-sub">{sub}</p>
+        <div className="bento-progres">
+          <div
+            className="bento-track"
+            role="progressbar"
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={Math.min(100, Math.max(0, persen))}
+            aria-label={typeof judul === 'string' ? judul : 'Progres'}
+          >
+            <div className="bento-bar" style={{ width: `${Math.min(100, Math.max(0, persen))}%` }} />
+          </div>
+          <span className="bento-persen">{persen}%</span>
+        </div>
+      </div>
+    </div>
   )
 }

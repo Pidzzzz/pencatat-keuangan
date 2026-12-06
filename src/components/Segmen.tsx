@@ -8,16 +8,18 @@ export function Segmen<T extends string>({
   nilai,
   opsi,
   onPilih,
-  nonaktif = false
+  nonaktif = false,
+  aksen = 'lime'
 }: {
   label: string
   nilai: T
   opsi: OpsiSegmen<T>[]
   onPilih: (nilai: T) => void
   nonaktif?: boolean
+  aksen?: 'lime' | 'mint'
 }) {
   return (
-    <div className="segmen" role="group" aria-label={label}>
+    <div className={aksen === 'mint' ? 'segmen aksen-mint' : 'segmen'} role="group" aria-label={label}>
       {opsi.map((o) => (
         <button
           key={o.nilai}
