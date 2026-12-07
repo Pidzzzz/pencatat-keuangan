@@ -1343,3 +1343,28 @@ input[type='date'].field::-webkit-calendar-picker-indicator {
   font-size: 13px;
   text-align: center;
 }
+
+/* Mode uji render di HP: tambahkan ?uji=... pada URL */
+html[data-uji='solid'] .anggaran-isi {
+  background: #6a48f5;
+}
+
+html[data-uji='noshadow'] .app * {
+  box-shadow: none !important;
+}
+
+html[data-uji='square'] .app * {
+  border-radius: 0 !important;
+}
+
+html[data-uji='nogradient'] .app *,
+html[data-uji='nogradient'] body {
+  background-image: none !important;
+}
+
+html[data-uji='polos'] .app *,
+html[data-uji='polos'] body {
+  background-image: none !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}

@@ -12,6 +12,10 @@ import { pastikanPengaturan } from './db'
 const akar = document.getElementById('root')
 if (!akar) throw new Error('Elemen #root tidak ditemukan.')
 
+// Mode uji render: ?uji=solid|noshadow|square|nogradient|polos
+const uji = new URLSearchParams(window.location.search).get('uji')
+if (uji) document.documentElement.dataset.uji = uji
+
 const render = createRoot(akar)
 
 pastikanPengaturan()
