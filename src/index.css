@@ -492,8 +492,20 @@ a {
 }
 
 .anggaran-isi {
+  position: relative;
   height: 100%;
+  overflow: hidden;
   border-radius: 999px;
+  background: #6a48f5;
+  contain: paint;
+  transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.anggaran-isi::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: calc(100% + 28px);
   background: repeating-linear-gradient(
     45deg,
     #6a48f5,
@@ -503,12 +515,12 @@ a {
   );
   background-size: 28px 28px;
   animation: geserStrip 1.6s linear infinite;
-  transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
 }
 
 @keyframes geserStrip {
   to {
-    background-position: 28px 0;
+    transform: translateX(-28px);
   }
 }
 
@@ -1129,8 +1141,6 @@ input[type='date'].field::-webkit-calendar-picker-indicator {
   border-radius: 999px;
   background: rgba(145, 148, 166, 0.32);
   box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
 }
 
 .nav-tombol {
