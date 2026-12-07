@@ -123,7 +123,6 @@ a {
   overflow-y: auto;
   overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
-  animation: masuk 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .layar::-webkit-scrollbar {
@@ -133,17 +132,6 @@ a {
 .layar::-webkit-scrollbar-thumb {
   border-radius: 3px;
   background: rgba(255, 255, 255, 0.12);
-}
-
-@keyframes masuk {
-  from {
-    opacity: 0;
-    transform: translateY(14px) scale(0.985);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -492,20 +480,8 @@ a {
 }
 
 .anggaran-isi {
-  position: relative;
   height: 100%;
-  overflow: hidden;
   border-radius: 999px;
-  background: #6a48f5;
-  contain: paint;
-  transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.anggaran-isi::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  width: calc(100% + 28px);
   background: repeating-linear-gradient(
     45deg,
     #6a48f5,
@@ -514,14 +490,7 @@ a {
     #977efb 10px
   );
   background-size: 28px 28px;
-  animation: geserStrip 1.6s linear infinite;
-  will-change: transform;
-}
-
-@keyframes geserStrip {
-  to {
-    transform: translateX(-28px);
-  }
+  transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* Tombol */
@@ -536,15 +505,7 @@ a {
   font-size: 14px;
   font-weight: 800;
   letter-spacing: -0.01em;
-  transition: transform 0.12s, filter 0.18s;
-}
-
-.btn:hover {
-  filter: brightness(1.05);
-}
-
-.btn:active {
-  transform: scale(0.985);
+  transition: background-color 0.18s;
 }
 
 .btn:disabled {
@@ -831,15 +792,11 @@ input[type='date'].field::-webkit-calendar-picker-indicator {
   border-radius: 26px;
   background: var(--bg-charcoal);
   color: var(--text-primary);
-  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s;
+  transition: background-color 0.25s;
 }
 
 .bento-card:hover {
   background: var(--bg-charcoal-hover);
-}
-
-.bento-card:active {
-  transform: scale(0.97);
 }
 
 .bento-lime {
@@ -1042,15 +999,11 @@ input[type='date'].field::-webkit-calendar-picker-indicator {
   background: var(--bg-charcoal);
   color: var(--text-primary);
   text-align: left;
-  transition: background 0.18s, transform 0.12s;
+  transition: background-color 0.18s;
 }
 
 .baris:hover {
   background: var(--bg-charcoal-hover);
-}
-
-.baris:active {
-  transform: scale(0.98);
 }
 
 .baris-ikon {
