@@ -257,6 +257,7 @@ a {
 
 .sub-saldo {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 6px;
 }
@@ -264,6 +265,27 @@ a {
 .sub-saldo svg {
   flex: none;
   color: var(--accent-mint);
+}
+
+.pill-tambah-saldo {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 30px;
+  margin-left: auto;
+  padding: 0 10px;
+  border: 1px solid rgba(124, 234, 216, 0.3);
+  border-radius: 999px;
+  background: rgba(124, 234, 216, 0.12);
+  color: var(--accent-mint);
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+  transition: background 0.18s;
+}
+
+.pill-tambah-saldo:hover {
+  background: rgba(124, 234, 216, 0.22);
 }
 
 .sub-saldo b {
@@ -981,6 +1003,35 @@ input[type='date'].field::-webkit-calendar-picker-indicator {
 
 .baris:hover {
   background: var(--bg-charcoal-hover);
+}
+
+.baris-bungkus {
+  display: flex;
+  align-items: stretch;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.baris-bungkus .baris {
+  flex: 1;
+  min-width: 0;
+  margin-bottom: 0;
+}
+
+.baris-hapus {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  border: 1px solid rgba(255, 122, 107, 0.25);
+  border-radius: 14px;
+  background: rgba(255, 122, 107, 0.08);
+  color: var(--neg-soft);
+  transition: background 0.18s;
+}
+
+.baris-hapus:hover {
+  background: rgba(255, 122, 107, 0.18);
 }
 
 .baris-ikon {

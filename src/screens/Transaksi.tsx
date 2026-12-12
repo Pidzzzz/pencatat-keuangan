@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { labelBulan } from '../lib/tanggal'
 import { bulanTersedia, gabungTransaksi } from '../lib/transaksi'
+import { hapusTransaksi } from '../lib/hapus'
 import { keJalur } from '../lib/router'
 import { useData } from '../hooks/useData'
 import { Ikon } from '../components/Ikon'
@@ -127,6 +128,7 @@ export function Transaksi() {
                 key={baris.kunci}
                 baris={baris}
                 onBuka={() => keJalur(`ubah/${baris.jenis}/${baris.id}`)}
+                onHapus={() => hapusTransaksi(baris.jenis, baris.id)}
               />
             ))
           )}

@@ -11,6 +11,7 @@ import {
   uraiCadangan,
   type Cadangan
 } from '../lib/cadangan'
+import { hapusSemuaTransaksi } from '../lib/hapus'
 import { useData } from '../hooks/useData'
 import { usePesanSementara } from '../hooks/usePesan'
 import { Segmen } from '../components/Segmen'
@@ -23,6 +24,7 @@ export function PengaturanLayar() {
   const [batas, setBatas] = useState(pengaturan?.batasPeringatan ?? 0)
   const [impor, setImpor] = useState<{ data: Cadangan; nama: string } | null>(null)
   const [konfirmasiImpor, setKonfirmasiImpor] = useState(false)
+  const [konfirmasiHapus, setKonfirmasiHapus] = useState(false)
   const [galatImpor, setGalatImpor] = useState('')
   const [memproses, setMemproses] = useState(false)
   const inputFile = useRef<HTMLInputElement>(null)
@@ -118,6 +120,25 @@ export function PengaturanLayar() {
       tampilPesan('Cadangan dipulihkan.')
     } catch (error) {
       setGalatImpor(`Gagal memulihkan cadangan: ${(error as Error).message}`)
+    } finally {
+      setMemproses(false)
+    }
+  }
+
+  async function hapusSemua() {
+    if (memproses) return
+    if (!konfirmasiHapus) {
+      setKonfirmasiHapus(true)
+      return
+    }
+    setMemproses(true)
+    try {
+      await hapusSemuaTransaksi()
+      setKonfirmasiHapus(false)
+      tampilPesan('Semua transaksi dihapus.')
+    } catch (error) {
+      setKonfirmasiHapus(false)
+      tampilPesan(`Gagal menghapus: ${(error as Error).message}`)
     } finally {
       setMemproses(false)
     }
@@ -253,6 +274,22 @@ export function PengaturanLayar() {
             </button>
           </div>
         )}
+      </section>
+
+      <section className="bagian-pengaturan">
+        <h2>Hapus semua data</h2>
+        <p className="sub">
+          Menghapus semua pengeluaran dan dana masuk di perangkat ini. Company, kategori, saldo
+          awal, dan pengaturan tetap. Tindakan ini tidak bisa dibatalkan.
+        </p>
+        <button
+          type="button"
+          className="btn-sekunder bahaya"
+          disabled={memproses || pengeluaran.length + danaMasuk.length === 0}
+          onClick={hapusSemua}
+        >
+          {konfirmasiHapus ? 'Tekan lagi: hapus semua transaksi' : 'Hapus semua transaksi'}
+        </button>
       </section>
 
       <p className="catatan-kecil">

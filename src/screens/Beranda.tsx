@@ -2,6 +2,7 @@ import { formatRupiah } from '../lib/uang'
 import { pesanStatus } from '../lib/saldo'
 import { hariIni, selisihHari, tanggalTempel } from '../lib/tanggal'
 import { gabungTransaksi } from '../lib/transaksi'
+import { hapusTransaksi } from '../lib/hapus'
 import { keJalur } from '../lib/router'
 import { useData } from '../hooks/useData'
 import { Ikon } from '../components/Ikon'
@@ -63,6 +64,10 @@ export function Beranda() {
             <span>
               Sisa saldo <b>{formatRupiah(ringkasan.saldo)}</b> saat ini
             </span>
+            <a className="pill-tambah-saldo" href="#/catat/dana-masuk">
+              <Ikon nama="plus" ukuran={12} />
+              <span>Tambah saldo</span>
+            </a>
           </p>
         </header>
 
@@ -120,6 +125,7 @@ export function Beranda() {
                 key={baris.kunci}
                 baris={baris}
                 onBuka={() => keJalur(`ubah/${baris.jenis}/${baris.id}`)}
+                onHapus={() => hapusTransaksi(baris.jenis, baris.id)}
               />
             ))
           )}
