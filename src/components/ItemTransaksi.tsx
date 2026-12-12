@@ -5,23 +5,15 @@ import { Ikon } from './Ikon'
 export function ItemTransaksi({
   baris,
   onBuka,
-  onHapus,
   dipilih,
   onPilih
 }: {
   baris: BarisTransaksi
   onBuka: () => void
-  onHapus?: () => void
   dipilih?: boolean
   onPilih?: (nilai: boolean) => void
 }) {
   const keluar = baris.jenis === 'pengeluaran'
-
-  function hapus() {
-    if (window.confirm(`Hapus "${baris.judul}"? Tindakan ini tidak bisa dibatalkan.`)) {
-      onHapus?.()
-    }
-  }
 
   return (
     <div className="baris-bungkus">
@@ -48,17 +40,6 @@ export function ItemTransaksi({
           {formatRupiah(baris.jumlah)}
         </span>
       </button>
-      {onHapus && (
-        <button
-          type="button"
-          className="baris-hapus"
-          aria-label={`Hapus ${baris.judul}`}
-          title="Hapus"
-          onClick={hapus}
-        >
-          <Ikon nama="sampah" ukuran={14} />
-        </button>
-      )}
     </div>
   )
 }

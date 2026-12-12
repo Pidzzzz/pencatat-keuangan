@@ -3,7 +3,7 @@ import 'fake-indexeddb/auto'
 import { beforeEach, describe, expect, it } from 'vitest'
 import { db } from '../db'
 import type { DanaMasuk, Pengeluaran } from '../types'
-import { hapusBanyakTransaksi, hapusSemuaTransaksi, hapusTransaksi } from './hapus'
+import { hapusBanyakTransaksi, hapusSemuaTransaksi } from './hapus'
 
 const pengeluaranUji: Pengeluaran = {
   tanggal: '2026-11-23',
@@ -34,22 +34,8 @@ beforeEach(async () => {
   idDanaMasuk = (await db.danaMasuk.add({ ...danaMasukUji })) as number
 })
 
-describe('hapus transaksi', () => {
-  it('hanya menghapus baris pada jenis yang diminta', async () => {
-    await hapusTransaksi('pengeluaran', idPengeluaran)
-
-    expect(await db.pengeluaran.count()).toBe(0)
-    expect(await db.danaMasuk.count()).toBe(1)
-  })
-
-  it('menghapus dana masuk tanpa menyentuh pengeluaran', async () => {
-    await hapusTransaksi('dana-masuk', idDanaMasuk)
-
-    expect(await db.pengeluaran.count()).toBe(1)
-    expect(await db.danaMasuk.count()).toBe(0)
-  })
-
-  it('menghapus banyak baris campuran tanpa menyentuh yang tidak dipilih', async () => {
+describe('hapus banyak transaksi', () => {
+  it('menghapus baris campuran tanpa menyentuh yang tidak dipilih', async () => {
     const idSisa = (await db.pengeluaran.add({ ...pengeluaranUji, dibuatPada: 2 })) as number
 
     await hapusBanyakTransaksi([

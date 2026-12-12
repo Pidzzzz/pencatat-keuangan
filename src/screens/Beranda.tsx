@@ -2,7 +2,6 @@ import { formatRupiah } from '../lib/uang'
 import { pesanStatus } from '../lib/saldo'
 import { hariIni, selisihHari, tanggalTempel } from '../lib/tanggal'
 import { gabungTransaksi } from '../lib/transaksi'
-import { hapusTransaksi } from '../lib/hapus'
 import { keJalur } from '../lib/router'
 import { useData } from '../hooks/useData'
 import { Ikon } from '../components/Ikon'
@@ -125,7 +124,6 @@ export function Beranda() {
                 key={baris.kunci}
                 baris={baris}
                 onBuka={() => keJalur(`ubah/${baris.jenis}/${baris.id}`)}
-                onHapus={() => hapusTransaksi(baris.jenis, baris.id)}
               />
             ))
           )}

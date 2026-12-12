@@ -1033,22 +1033,6 @@ input[type='date'].field::-webkit-calendar-picker-indicator {
   margin-bottom: 0;
 }
 
-.baris-hapus {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 40px;
-  border: 1px solid rgba(255, 122, 107, 0.25);
-  border-radius: 14px;
-  background: rgba(255, 122, 107, 0.08);
-  color: var(--neg-soft);
-  transition: background 0.18s;
-}
-
-.baris-hapus:hover {
-  background: rgba(255, 122, 107, 0.18);
-}
-
 .baris-ikon {
   display: grid;
   flex: none;
