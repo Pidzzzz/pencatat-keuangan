@@ -1123,6 +1123,16 @@ input[type='date'].field::-webkit-calendar-picker-indicator {
   margin: 0;
 }
 
+.daftar-aksi {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.mode-pilih .ringkas-daftar {
+  color: var(--accent-mint);
+}
+
 .tautan-hapus {
   min-height: 44px;
   padding: 0;

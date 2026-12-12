@@ -19,6 +19,7 @@ export function Transaksi() {
   const [kategori, setKategori] = useState('Semua')
   const [reimburse, setReimburse] = useState<FilterReimburse>('semua')
   const [filterLain, setFilterLain] = useState(false)
+  const [modePilih, setModePilih] = useState(false)
   const [terpilih, setTerpilih] = useState<Set<string>>(new Set())
   const [konfirmasiHapus, setKonfirmasiHapus] = useState(false)
   const [galatHapus, setGalatHapus] = useState('')
@@ -66,6 +67,14 @@ export function Transaksi() {
     setKonfirmasiHapus(false)
   }
 
+  function ubahModePilih() {
+    if (modePilih) {
+      setTerpilih(new Set())
+      setKonfirmasiHapus(false)
+    }
+    setModePilih((nilai) => !nilai)
+  }
+
   function pilihSemua(nilai: boolean) {
     setTerpilih(nilai ? new Set(hasil.map((baris) => baris.kunci)) : new Set())
     setKonfirmasiHapus(false)
@@ -82,6 +91,7 @@ export function Transaksi() {
       await hapusBanyakTransaksi(dipilih)
       setTerpilih(new Set())
       setKonfirmasiHapus(false)
+      setModePilih(false)
       setGalatHapus('')
     } catch (error) {
       setGalatHapus(`Gagal menghapus: ${(error as Error).message}`)
@@ -159,24 +169,35 @@ export function Transaksi() {
           </>
         )}
 
-        <div className="daftar-alat">
-          <label className="pilih-semua">
-            <input
-              type="checkbox"
-              checked={semuaTerpilih}
-              disabled={hasil.length === 0}
-              aria-label="Pilih semua transaksi"
-              onChange={(e) => pilihSemua(e.target.checked)}
-            />
+        <div className={modePilih ? 'daftar-alat mode-pilih' : 'daftar-alat'}>
+          {modePilih ? (
+            <label className="pilih-semua">
+              <input
+                type="checkbox"
+                checked={semuaTerpilih}
+                disabled={hasil.length === 0}
+                aria-label="Pilih semua transaksi"
+                onChange={(e) => pilihSemua(e.target.checked)}
+              />
+              <span className="ringkas-daftar">{hasil.length} transaksi</span>
+            </label>
+          ) : (
             <span className="ringkas-daftar">{hasil.length} transaksi</span>
-          </label>
-          {jumlahPilih > 0 && (
-            <button type="button" className="tautan-hapus" onClick={hapusTerpilih}>
-              {konfirmasiHapus
-                ? `Tekan lagi: hapus ${jumlahPilih}`
-                : `Hapus ${jumlahPilih} terpilih`}
-            </button>
           )}
+          <div className="daftar-aksi">
+            {modePilih && jumlahPilih > 0 && (
+              <button type="button" className="tautan-hapus" onClick={hapusTerpilih}>
+                {konfirmasiHapus
+                  ? `Tekan lagi: hapus ${jumlahPilih}`
+                  : `Hapus ${jumlahPilih} terpilih`}
+              </button>
+            )}
+            {hasil.length > 0 && (
+              <button type="button" className="tautan-filter" onClick={ubahModePilih}>
+                {modePilih ? 'Batal' : 'Pilih'}
+              </button>
+            )}
+          </div>
         </div>
 
         {galatHapus && (
@@ -194,8 +215,8 @@ export function Transaksi() {
                 key={baris.kunci}
                 baris={baris}
                 onBuka={() => keJalur(`ubah/${baris.jenis}/${baris.id}`)}
-                dipilih={terpilih.has(baris.kunci)}
-                onPilih={(nilai) => pilih(baris.kunci, nilai)}
+                dipilih={modePilih && terpilih.has(baris.kunci)}
+                onPilih={modePilih ? (nilai) => pilih(baris.kunci, nilai) : undefined}
               />
             ))
           )}
