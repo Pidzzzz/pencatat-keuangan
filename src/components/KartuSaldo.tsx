@@ -42,8 +42,10 @@ export function KartuSaldo({
       />
       <Bento
         ikon="masuk"
-        tag="Masuk"
+        tag="+ Masuk"
         tagKelas="mint"
+        href="#/catat/dana-masuk"
+        ariaLabel="Tambah dana masuk"
         judul={
           <>
             Dana
@@ -89,6 +91,8 @@ function Bento({
   ikon,
   tag,
   tagKelas,
+  href,
+  ariaLabel,
   judul,
   sub,
   persen
@@ -97,12 +101,15 @@ function Bento({
   ikon: NamaIkon
   tag: string
   tagKelas?: 'gelap' | 'mint'
+  href?: string
+  ariaLabel?: string
   judul: ReactNode
   sub: string
   persen: number
 }) {
-  return (
-    <div className={ragam === 'lime' ? 'bento-card bento-lime' : 'bento-card'}>
+  const kelas = ragam === 'lime' ? 'bento-card bento-lime' : 'bento-card'
+  const isi = (
+    <>
       <div className="bento-atas">
         <span className={ragam === 'lime' ? 'bento-badge gelap' : 'bento-badge'} aria-hidden="true">
           <Ikon nama={ikon} ukuran={16} />
@@ -126,6 +133,16 @@ function Bento({
           <span className="bento-persen">{persen}%</span>
         </div>
       </div>
-    </div>
+    </>
   )
+
+  if (href) {
+    return (
+      <a className={`${kelas} bento-tautan`} href={href} aria-label={ariaLabel}>
+        {isi}
+      </a>
+    )
+  }
+
+  return <div className={kelas}>{isi}</div>
 }

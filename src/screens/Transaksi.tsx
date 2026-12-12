@@ -1,7 +1,7 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { labelBulan } from '../lib/tanggal'
 import { bulanTersedia, gabungTransaksi } from '../lib/transaksi'
-import { hapusTransaksi } from '../lib/hapus'
+import { hapusBanyakTransaksi } from '../lib/hapus'
 import { keJalur } from '../lib/router'
 import { useData } from '../hooks/useData'
 import { Ikon } from '../components/Ikon'
@@ -19,6 +19,14 @@ export function Transaksi() {
   const [kategori, setKategori] = useState('Semua')
   const [reimburse, setReimburse] = useState<FilterReimburse>('semua')
   const [filterLain, setFilterLain] = useState(false)
+  const [terpilih, setTerpilih] = useState<Set<string>>(new Set())
+  const [konfirmasiHapus, setKonfirmasiHapus] = useState(false)
+  const [galatHapus, setGalatHapus] = useState('')
+
+  useEffect(() => {
+    setTerpilih(new Set())
+    setKonfirmasiHapus(false)
+  }, [bulan, company, kategori, reimburse])
 
   if (!siap || !pengaturan) return <LayarMemuat />
 
@@ -38,12 +46,46 @@ export function Transaksi() {
 
   const adaFilter =
     bulan !== 'semua' || company !== 'Semua' || kategori !== 'Semua' || reimburse !== 'semua'
+  const jumlahPilih = hasil.filter((baris) => terpilih.has(baris.kunci)).length
+  const semuaTerpilih = hasil.length > 0 && jumlahPilih === hasil.length
 
   function resetFilter() {
     setBulan('semua')
     setCompany('Semua')
     setKategori('Semua')
     setReimburse('semua')
+  }
+
+  function pilih(kunci: string, nilai: boolean) {
+    setTerpilih((prev) => {
+      const baru = new Set(prev)
+      if (nilai) baru.add(kunci)
+      else baru.delete(kunci)
+      return baru
+    })
+    setKonfirmasiHapus(false)
+  }
+
+  function pilihSemua(nilai: boolean) {
+    setTerpilih(nilai ? new Set(hasil.map((baris) => baris.kunci)) : new Set())
+    setKonfirmasiHapus(false)
+  }
+
+  async function hapusTerpilih() {
+    const dipilih = hasil.filter((baris) => terpilih.has(baris.kunci))
+    if (dipilih.length === 0) return
+    if (!konfirmasiHapus) {
+      setKonfirmasiHapus(true)
+      return
+    }
+    try {
+      await hapusBanyakTransaksi(dipilih)
+      setTerpilih(new Set())
+      setKonfirmasiHapus(false)
+      setGalatHapus('')
+    } catch (error) {
+      setGalatHapus(`Gagal menghapus: ${(error as Error).message}`)
+    }
   }
 
   return (
@@ -117,7 +159,31 @@ export function Transaksi() {
           </>
         )}
 
-        <p className="ringkas-daftar">{hasil.length} transaksi</p>
+        <div className="daftar-alat">
+          <label className="pilih-semua">
+            <input
+              type="checkbox"
+              checked={semuaTerpilih}
+              disabled={hasil.length === 0}
+              aria-label="Pilih semua transaksi"
+              onChange={(e) => pilihSemua(e.target.checked)}
+            />
+            <span className="ringkas-daftar">{hasil.length} transaksi</span>
+          </label>
+          {jumlahPilih > 0 && (
+            <button type="button" className="tautan-hapus" onClick={hapusTerpilih}>
+              {konfirmasiHapus
+                ? `Tekan lagi: hapus ${jumlahPilih}`
+                : `Hapus ${jumlahPilih} terpilih`}
+            </button>
+          )}
+        </div>
+
+        {galatHapus && (
+          <p className="pesan-bahaya" role="alert">
+            {galatHapus}
+          </p>
+        )}
 
         <div>
           {hasil.length === 0 ? (
@@ -128,7 +194,8 @@ export function Transaksi() {
                 key={baris.kunci}
                 baris={baris}
                 onBuka={() => keJalur(`ubah/${baris.jenis}/${baris.id}`)}
-                onHapus={() => hapusTransaksi(baris.jenis, baris.id)}
+                dipilih={terpilih.has(baris.kunci)}
+                onPilih={(nilai) => pilih(baris.kunci, nilai)}
               />
             ))
           )}

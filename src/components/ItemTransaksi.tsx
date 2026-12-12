@@ -5,11 +5,15 @@ import { Ikon } from './Ikon'
 export function ItemTransaksi({
   baris,
   onBuka,
-  onHapus
+  onHapus,
+  dipilih,
+  onPilih
 }: {
   baris: BarisTransaksi
   onBuka: () => void
   onHapus?: () => void
+  dipilih?: boolean
+  onPilih?: (nilai: boolean) => void
 }) {
   const keluar = baris.jenis === 'pengeluaran'
 
@@ -21,6 +25,16 @@ export function ItemTransaksi({
 
   return (
     <div className="baris-bungkus">
+      {onPilih && (
+        <label className="baris-cek">
+          <input
+            type="checkbox"
+            checked={dipilih ?? false}
+            aria-label={`Pilih ${baris.judul}`}
+            onChange={(e) => onPilih(e.target.checked)}
+          />
+        </label>
+      )}
       <button type="button" className="baris" onClick={onBuka}>
         <span className={keluar ? 'baris-ikon' : 'baris-ikon masuk'} aria-hidden="true">
           <Ikon nama={keluar ? 'keluar' : 'masuk'} ukuran={16} />
